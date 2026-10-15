@@ -1,5 +1,10 @@
 *[Slovenská verzia →](Domov)*
 
+<p align="center">
+  <img src="https://github.com/karol-zalezak/GRBL_GIGA_R1/raw/main/docs/photo_display.jpg" alt="The GIGA Display Shield showing the DRO page" width="49%">
+  <img src="https://github.com/karol-zalezak/GRBL_GIGA_R1/raw/main/docs/photo_board.jpg" alt="The GIGA R1 on the back of the Display Shield" width="49%">
+</p>
+
 **Grbl GIGA R1** is a port of [Grbl 1.1h](https://github.com/gnea/grbl) to the
 **Arduino GIGA R1 WiFi**. Grbl runs on the Cortex-M7 at 480 MHz; the
 Cortex-M4 drives the **GIGA Display Shield** as a full machine display and
