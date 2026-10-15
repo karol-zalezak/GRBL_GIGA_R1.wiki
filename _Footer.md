@@ -1,0 +1,1 @@
+[Grbl GIGA R1](https://github.com/karol-zalezak/GRBL_GIGA_R1) · GNU GPL v3 · README: [English](https://github.com/karol-zalezak/GRBL_GIGA_R1/blob/main/README.md) · [Slovensky](https://github.com/karol-zalezak/GRBL_GIGA_R1/blob/main/README.sk.md)
