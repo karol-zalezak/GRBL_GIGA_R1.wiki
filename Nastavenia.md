@@ -61,9 +61,9 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$49` | brzda Z: brzda uvoľnená → prvý krok, ms | 100 |
 | `$50` | brzda Z: zabrzdená → drivery vyp., ms | 200 |
 | `$51` | dobeh vretena, kým sa smie otvoriť klieština, ms | 5000 |
-| `$52` | čakať na relé otáčok najviac, ms (0 = nečakať) | 0 |
+| `$52` | čakať na relé otáčok (alebo menič) najviac, ms (0 = nečakať); aj pred pokračovaním po hold alebo zatvorených dverách so znova spusteným vretenom | 0 |
 | `$53` | strata otáčok počas rezania: 0 ignorovať, 1 feed hold, 2 alarm | 2 |
-| `$54` | pevné čakanie po `M3`/`M4` bez relé, ms | 0 |
+| `$54` | pevné čakanie po `M3`/`M4` bez relé, ms; aj pred takýmto pokračovaním | 0 |
 | `$55` | impulz resetu serv / meniča, ms | 500 |
 | `$56` | zmena smeru → ďalší krok, µs (do 1000) | 0 |
 | `$57` | vstup centrálneho STOP (D49) sa používa | 0 |

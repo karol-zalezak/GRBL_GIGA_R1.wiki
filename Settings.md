@@ -61,9 +61,9 @@ has its own bit in `$79` instead.
 | `$49` | Z brake: brake released → first step, ms | 100 |
 | `$50` | Z brake: brake on → drives off, ms | 200 |
 | `$51` | spindle run-down before the collet may open, ms | 5000 |
-| `$52` | wait for the at-speed relay at most, ms (0 = do not wait) | 0 |
+| `$52` | wait for the at-speed relay (or the VFD) at most, ms (0 = do not wait); also before a hold or a closed door resumes with the spindle restarted | 0 |
 | `$53` | at-speed lost while cutting: 0 ignore, 1 feed hold, 2 alarm | 2 |
-| `$54` | fixed wait after `M3`/`M4` without the relay, ms | 0 |
+| `$54` | fixed wait after `M3`/`M4` without the relay, ms; also before such a resume | 0 |
 | `$55` | servo / VFD reset pulse, ms | 500 |
 | `$56` | direction change → next step, µs (up to 1000) | 0 |
 | `$57` | central STOP input (D49) in use | 0 |
