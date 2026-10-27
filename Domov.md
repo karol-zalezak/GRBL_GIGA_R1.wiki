@@ -19,7 +19,7 @@ posúva ručné koliesko a každé nastavenie sa dá upraviť na obrazovke.
   Y, ktorý pri homingu vyrovná portál.
 * **Krokovanie 200 kHz** na všetkých štyroch osiach naraz, overené
   osciloskopom.
-* **Dvadsať vstupov a dvanásť výstupov.** Každá funkcia (koncák, alarm
+* **Dvadsať vstupov a štrnásť výstupov.** Každá funkcia (koncák, alarm
   serva, sonda, tlačidlo, relé vretena, chladenie, AUX, klieština, …) je
   nastavenie, ktoré určuje jej kanál. Každý vstup môže byť NC alebo NO
   a každý výstup sa dá invertovať.
@@ -28,8 +28,10 @@ posúva ručné koliesko a každé nastavenie sa dá upraviť na obrazovke.
   * stráženie napájania driverov: GIGA zistí, keď drivery stratia napájanie;
   * postupnosť brzdy Z.
 * **Vreteno:**
-  * výstupy FWD/REV, otáčky ako PWM a ako analógová úroveň 0–3,3 V;
-  * relé meniča „otáčky dosiahnuté“ a „porucha“;
+  * výstupy FWD/REV, otáčky ako analógová úroveň 0–3,3 V a s `$38` aj ako
+    PWM na OUT13 (D6);
+  * relé meniča „otáčky dosiahnuté“ a „porucha“, alebo menič cez RS485
+    (Modbus RTU, zatiaľ Delta);
   * pneumatická klieština a `M6` ako pauza na ručnú výmenu nástroja.
 * **G-kód z USB kľúča** (FAT32/exFAT, MBR/GPT), s kontrolou pred prvým
   spustením. Súbory sa kopírujú z PC po tej istej USB linke.

@@ -132,7 +132,8 @@ odmietli.
 
 | Čo | Nastavenia |
 |---|---|
-| rozsah otáčok | `$30` max. ot./min, `$31` min. ot./min. PWM na D6 a 0–3,3 V na A12 sa škálujú na `$30`. |
+| rozsah otáčok | `$30` max. ot./min, `$31` min. ot./min. Na `$30` sa škáluje 0–3,3 V na A12 a aj PWM na OUT13 (D6), keď ho zapne `$38` (1, alebo 2 obrátené). |
+| menič cez RS485 namiesto relé | `$33`–`$37`, pozri [Nastavenia](Nastavenia) |
 | výstupy FWD / REV | `$80`, `$81` |
 | čakanie na relé meniča „otáčky dosiahnuté“ | `$77` (vstup), `$52` časový limit, `$53` čo sa stane, keď relé počas rezania odpadne |
 | pevné čakanie bez relé | `$54` |

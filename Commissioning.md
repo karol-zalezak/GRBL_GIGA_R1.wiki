@@ -129,7 +129,8 @@ refused.
 
 | What | Settings |
 |---|---|
-| speed range | `$30` max rpm, `$31` min rpm. PWM on D6 and 0–3.3 V on A12 scale to `$30`. |
+| speed range | `$30` max rpm, `$31` min rpm. The 0–3.3 V on A12 scales to `$30`, and so does the PWM on OUT13 (D6) when `$38` turns it on (1, or 2 inverted). |
+| VFD over RS485 instead of the relays | `$33`–`$37`, see [Settings](Settings) |
 | FWD / REV outputs | `$80`, `$81` |
 | wait for the VFD's at-speed relay | `$77` (input), `$52` timeout, `$53` what happens when the relay drops during a cut |
 | fixed wait without the relay | `$54` |

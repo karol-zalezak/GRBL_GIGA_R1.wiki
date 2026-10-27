@@ -20,7 +20,7 @@ on the screen.
   of X or Y that squares the gantry while homing.
 * **200 kHz step rate** on all four axes at once, verified with an
   oscilloscope.
-* **Twenty inputs and twelve outputs.** Each function (limit switch, servo
+* **Twenty inputs and fourteen outputs.** Each function (limit switch, servo
   alarm, probe, button, spindle relay, coolant, AUX, collet, …) is a setting
   that names its channel. Every input can be NC or NO, and every output can
   be inverted.
@@ -29,8 +29,10 @@ on the screen.
   * a driver power watch: the GIGA notices when the drives lose their supply;
   * Z brake sequencing.
 * **Spindle:**
-  * FWD/REV outputs, with the speed as PWM and as a 0–3.3 V analog level;
-  * the VFD's at-speed and fault relays;
+  * FWD/REV outputs, with the speed as a 0–3.3 V analog level and, with
+    `$38`, as PWM on OUT13 (D6);
+  * the VFD's at-speed and fault relays, or the VFD over RS485 (Modbus RTU,
+    Delta first);
   * a pneumatic collet, and `M6` as a pause for a manual tool change.
 * **G-code from a USB stick** (FAT32/exFAT, MBR/GPT), with a check pass before
   the first run. Files are copied from the PC over the same USB link.
