@@ -32,9 +32,9 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$25` | rýchly posuv homingu, mm/min | 500 |
 | `$26` | odrušenie spínača pri homingu, ms | 250 |
 | `$27` | odsun od spínača po homingu, mm | 1 |
-| `$30` | max. otáčky vretena, ot./min (100 % PWM, 3,3 V na A12) | 1000 |
+| `$30` | max. otáčky vretena, ot./min (3,3 V na A12; 100 % PWM s `$38`) | 1000 |
 | `$31` | min. otáčky vretena, ot./min | 0 |
-| `$32` | laserový režim | 0 |
+| `$32` | laserový režim (potrebuje PWM, `$38`) | 0 |
 | `$100`–`$103` | kroky na mm, X Y Z A (A: na stupeň, keď je rotačná) | 250, 250, 250, 8.889 |
 | `$110`–`$113` | max. rýchlosť, mm/min (A: °/min) | 500, 500, 500, 3600 |
 | `$120`–`$123` | zrýchlenie, mm/s² (A: °/s²) | 10, 10, 10, 360 |
@@ -44,10 +44,18 @@ vstup má namiesto toho vlastný bit v `$79`.
 
 | Nastavenie | Význam | Predvolene |
 |---|---|---|
+| `$33` | menič vretena cez RS485: 0 žiaden, 1 Delta | 0 |
+| `$34` | adresa meniča na Modbuse (1–247) | 1 |
+| `$35` | rýchlosť RS485 (1200–115200) | 9600 |
+| `$36` | rámec RS485: 0 8N1, 1 8N2, 2 8E1, 3 8O1, 4 8E2, 5 8O2 | 1 |
+| `$37` | frekvencia meniča pri S = `$30`, Hz | 400 |
+| `$38` | PWM vretena na OUT13 (D6): 0 vyp., 1 zap., 2 obrátené | 0 |
+| `$39` | tlačidlá panela obsluhy START / HOLD / STOP (A4–A6) | 1 |
 | `$40` | kinematika: 0 karteziánska, 1 CoreXY | 0 |
 | `$41` | CoreXY: `$110`/`$120` obmedzujú 0 každý motor, 1 osi hlavy | 0 |
 | `$42` | os A: 0 rotačná, 1 lineárna, 2 druhý motor X, 3 druhý motor Y | 0 |
 | `$43` | referovať samostatnú os A v `$H` | 0 |
+| `$44`, `$45` | potenciometer panela A0 / A1: 0 nič, 1 korekcia posuvu, 2 otáčok, 3 rýchloposuvu | 0, 0 |
 | `$46` | výstupy AUX, ktoré idú s vretenom (AUX0 = 1 … AUX5 = 32) | 1 |
 | `$48` | brzda Z: drivery zap. → brzda uvoľnená, ms | 200 |
 | `$49` | brzda Z: brzda uvoľnená → prvý krok, ms | 100 |
@@ -62,15 +70,15 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$58` | `M6`: 0 chyba (ako pôvodné Grbl), 1 pauza na ručnú výmenu nástroja | 1 |
 | `$59` | brzda Z: 0 ju riadi driver, 1 výstup BRAKE | 1 |
 | `$60`–`$67` | vstupný kanál koncákov X−, X+, Y−, Y+, Z−, Z+, A−, A+ | 1–8 |
-| `$68`–`$71` | vstupný kanál alarmov serv X, Y, Z, A | 9–12 |
-| `$72` | vstupný kanál sondy | 13 |
-| `$73`–`$76` | vstupný kanál tlačidiel reset, feed hold, cycle start a dverí | 14–17 |
-| `$77` | vstupný kanál relé „otáčky dosiahnuté“ | 18 |
-| `$78` | vstupný kanál relé poruchy vretena | 19 |
+| `$68`–`$71` | vstupný kanál alarmov serv X, Y, Z, A | 17–20 |
+| `$72` | vstupný kanál sondy | 9 |
+| `$73`–`$76` | vstupný kanál tlačidiel reset, feed hold, cycle start a dverí | 13, 14, 15, 10 |
+| `$77` | vstupný kanál relé „otáčky dosiahnuté“ | 11 |
+| `$78` | vstupný kanál relé poruchy vretena | 12 |
 | `$79` | NC vstupy: bit n−1 = IN*n*, bit 20 = STOP, bit 21 = DRV PWR | 0 |
 | `$80`, `$81` | výstupný kanál vretena FWD, REV | 1, 2 |
 | `$82`, `$83` | výstupný kanál chladenia flood, mist | 3, 4 |
-| `$84`–`$89` | výstupný kanál AUX0–AUX5 | 5, 6, 7, 8, 12, 0 |
+| `$84`–`$89` | výstupný kanál AUX0–AUX5 | 5, 6, 7, 8, 12, 14 |
 | `$90` | výstupný kanál klieštiny | 9 |
 | `$91` | výstupný kanál resetu alarmu serv | 10 |
 | `$92` | výstupný kanál resetu poruchy meniča | 11 |
@@ -83,7 +91,61 @@ vstup má namiesto toho vlastný bit v `$79`.
 
 Kanál 0 znamená „nepoužité“. Ten istý kanál nemôže niesť dve funkcie
 (`error:42`), okrem mínusového a plusového koncáka jednej osi, ktoré potom
-fungujú ako dva spínače v sérii.
+fungujú ako dva spínače v sérii. Použiť sa dajú OUT1–OUT14; OUT13 len pri
+`$38=0`.
+
+Predvolené vstupy sú tie zo shieldu v4, s alarmami serv na IN17–IN20.
+Platia pre nové nastavenia (`$RST=$`): aktualizácia firmvéru ponechá
+priradenie, ktoré doska už má.
+
+## Menič vretena cez RS485 (`$33`–`$37`)
+
+S `$33=1` Grbl riadi menič vretena aj cez RS485 ako **Modbus RTU** master
+(piny na stránke [Zapojenie](Zapojenie)); výstupy FWD/REV a 0–10 V fungujú
+ďalej. `M3`/`M4` spustia dopredu / dozadu, `M5` a `S0` zastavia, frekvencia
+je S / `$30` × `$37` (S obmedzené na `$31`–`$30`, so zarátanou korekciou).
+Každých 100 ms Grbl prečíta stav meniča: jeho výstupná frekvencia je
+„otáčky dosiahnuté“ pre `$52`/`$53` (namiesto relé), jeho kód poruchy je
+porucha meniča (`ALARM:19`). Menič, ktorý neodpovedá, kým vreteno má alebo
+môže bežať, odmietne povel alebo neposlúcha, je `ALARM:23`.
+
+Prvý profil je **Delta** (MS300, C2000, VFD-E). Nastavenie meniča:
+
+| Parameter Delta | Hodnota |
+|---|---|
+| `00-20` zdroj frekvencie | 1 (RS485) |
+| `00-21` zdroj povelu na chod | 2 (RS485) |
+| `09-00` adresa | `$34` |
+| `09-01` rýchlosť, kbps | `$35` / 1000 |
+| `09-02` pri strate komunikácie | 1 alebo 2 (dobeh rampou alebo voľným dobehom) |
+| `09-03` časový limit komunikácie | 3,0 s |
+| `09-04` rámec | 12 + `$36` (13 = 8N2) |
+| `01-00` najvyššia frekvencia | aspoň `$37` |
+
+`$VFD` ukáže spojenie, čo Grbl chce a čo hlási menič; `$VFD=R2100,4` číta
+a `$VFD=W2000,12` zapisuje registre meniča (šestnástkovo). Nie v laserovom
+režime.
+
+## PWM na OUT13 (`$38`)
+
+Otáčky vretena sú vždy na A12 (0–3,3 V). PWM (1 kHz) na D6 treba zapnúť
+nastavením `$38`: **0** vypnuté, D6 je výstup OUT13 (predvolené); **1** PWM;
+**2** PWM obrátené na pine, pre vstup PWM s TTL úrovňou za výstupom, ktorý
+spína proti 0 V. Kým je PWM zapnuté, na OUT13 sa nedá dať žiadna funkcia
+(`error:42`). Laserový režim (`$32`) potrebuje PWM (`error:17`).
+
+## Panel obsluhy (`$39`, `$44`, `$45`)
+
+* `$39=1` (predvolené): tlačidlá panela **START** a **HOLD** (A4, A5) sú cycle
+  start a feed hold. **STOP** (A6) ukončí program riadeným zastavením: feed
+  hold, potom reset so zachovanou polohou a bez alarmu, vreteno vypnuté,
+  `[MSG:Panel STOP]`. Nie je to bezpečnostné STOP na D49.
+* `$44` / `$45`: čo nastavuje potenciometer na A0 / A1, keď ním otočíš —
+  0 nič (predvolené), 1 korekcia posuvu, 2 korekcia otáčok, 3 korekcia
+  rýchloposuvu. Zvyčajne `$44=1`, `$45=2`. 10–100 % na ľavej polovici,
+  100 % okolo stredu, do 200 % na pravej (rýchloposuv: 25 / 50 / 100 %). PC
+  a dotyková obrazovka môžu korekciu meniť, kým gombíkom znova neotočíš.
+
 
 ## Príkazy
 
@@ -93,7 +155,8 @@ a Ctrl-X. Tento port pridáva:
 
 | Príkaz | Čo robí |
 |---|---|
-| `$I` | informácie o builde a diagnostika: vstupy, výstupy, `estop=`, `drv=`, `mpg=`, `motor=`, `touch=`, `rgb=`, … (odpovedá v každom stave) |
+| `$I` | informácie o builde a diagnostika: vstupy, výstupy, `estop=`, `drv=`, `mpg=`, `vfd=`, `pnl=`, `pwm=`, `d6=`, `motor=`, `touch=`, `rgb=`, … (odpovedá v každom stave) |
+| `$VFD`, `$VFD=R<reg>[,n]`, `$VFD=W<reg>,<hodnota>` | menič vretena cez RS485: jeho stav; čítanie / zápis jeho registrov (šestnástkovo, Idle alebo Alarm) |
 | `$COLLET=1` / `$COLLET=0` | otvorí / zatvorí klieštinu |
 | `$F`, `$F=meno`, `$FS`, `$FR` | USB kľúč: zoznam, spustenie súboru, STOP, nové načítanie (pozri [Programy z USB kľúča](Programy-z-USB-kľúča)) |
 | `$FT=`, `$FW=`, `$FD=`, `$FF=ERASE`, `$FX=` | USB kľúč: test čítania, zápis, mazanie, formátovanie, výpis sektora |
@@ -101,6 +164,8 @@ a Ctrl-X. Tento port pridáva:
 | `$TOUCH=x,y[,ms[,delay]]` | stlačí dotykovú obrazovku, na testy |
 | `$TIN=n,v[,ms]`, `$TSW=n,X+5` | testovacie háčiky: stiahnutie vstupu, virtuálny koncový spínač |
 | `$TMPG=os,krok`, `$TMPW=n[,rýchlosť]` | testovacie háčiky: prepínače kolieska, otočenie kolieskom |
+| `$TVFD=režim[,kód]` | testovací háčik: simulovaný menič Delta namiesto portu RS485 (1 zdravý, 2 porucha, 3 nemý, 4 pokazené odpovede, 5 klávesnica, 0 vyp.) |
+| `$TPNL=maska[,ms]`, `$TPOT=n,hodnota` | testovacie háčiky: stlačenie tlačidiel panela (1 START, 2 HOLD, 4 STOP), hodnota potenciometra (0–4095, −1 = pin) |
 | `$SPLASH[=ms]` | znova ukáže úvodnú obrazovku |
 
 Žiaden testovací háčik neprežije vypnutie napájania.
@@ -112,5 +177,7 @@ a Ctrl-X. Tento port pridáva:
 | 21 | I/O kanály. Prvý štart tohto firmvéru obnovil predvolené hodnoty. |
 | 22 | pribudli `$94`, `$95` (napájanie driverov). Verzia 21 sa prevezme. |
 | 23 | pribudli `$96`–`$98` (ručné koliesko). Verzie 21 a 22 sa prevezmú. |
+| 24 | pribudli `$33`–`$37` (menič vretena cez RS485). Verzie 21–23 sa prevezmú. |
+| 25 | pribudli `$38` (PWM na OUT13), `$39`, `$44`, `$45` (panel obsluhy). Verzie 21–24 sa prevezmú; so zapnutým laserovým režimom bude `$38` 1. |
 
 Displej ukazuje verziu nastavení na úvodnej obrazovke.

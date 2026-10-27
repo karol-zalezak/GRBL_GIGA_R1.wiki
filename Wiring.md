@@ -19,9 +19,11 @@
 
 ## Main header 2×18 (D22–D53)
 
-The functions in brackets are the defaults. The 20 inputs and 12 outputs are
+The functions in brackets are the defaults. The 20 inputs and 14 outputs are
 universal channels, so a function can be moved to another channel in `$$`
-without rewiring (see [Settings](Settings)).
+without rewiring (see [Settings](Settings)). The defaults have the servo
+alarms on IN17–IN20; a firmware update keeps the assignment a board already
+has, `$RST=$` applies the defaults.
 
 | Pin | Function | | Pin | Function |
 |---|---|---|---|---|
@@ -33,14 +35,14 @@ without rewiring (see [Settings](Settings)).
 | D33 | **Z step** | | D32 | **IN6** (Z+ limit) |
 | D35 | **Z dir** | | D34 | **IN7** (A− limit) |
 | D37 | **A step** | | D36 | **IN8** (A+ limit) |
-| D39 | **A dir** | | D38 | **IN9** (X servo alarm) |
-| D41 | **drive enable** | | D40 | **IN10** (Y servo alarm) |
-| D43 | **IN17** (safety door) | | D42 | **IN11** (Z servo alarm) |
-| D45 | **IN18** (spindle at speed) | | D44 | **IN12** (A servo alarm) |
-| D47 | **IN19** (spindle fault) | | D46 | **IN13** (probe) |
-| D49 | **STOP**: safety relay contact (fixed) | | D48 | **IN14** (reset button) |
-| D51 | **IN20** (free) | | D50 | **IN15** (feed hold button) |
-| D53 | **DRV PWR**: drive supply present (fixed) | | D52 | **IN16** (cycle start button) |
+| D39 | **A dir** | | D38 | **IN9** (probe) |
+| D41 | **drive enable** | | D40 | **IN10** (safety door) |
+| D43 | **IN17** (X servo alarm) | | D42 | **IN11** (spindle at speed) |
+| D45 | **IN18** (Y servo alarm) | | D44 | **IN12** (spindle fault) |
+| D47 | **IN19** (Z servo alarm) | | D46 | **IN13** (reset button) |
+| D49 | **STOP**: safety relay contact (fixed) | | D48 | **IN14** (feed hold button) |
+| D51 | **IN20** (A servo alarm) | | D50 | **IN15** (cycle start button) |
+| D53 | **DRV PWR**: drive supply present (fixed) | | D52 | **IN16** (free) |
 
 ## Top header and analog
 
@@ -52,12 +54,47 @@ without rewiring (see [Settings](Settings)).
 | D10 | **OUT4** (mist, `M7`) | | D2 | **OUT10** (servo alarm reset) |
 | D9 | **OUT5** (AUX0, dust extraction) | | D14 | **OUT11** (VFD fault reset) |
 | D8 | **OUT6** (AUX1) | | D15 | **OUT12** (AUX4) |
-| D6 | spindle **PWM** (1 kHz) | | D16 | **BRAKE**: Z brake (fixed) |
-| A12 (DAC0) | spindle speed **0–3.3 V** | | D7 | spare (input only) |
+| D6 | **OUT13**, or the spindle **PWM** (1 kHz) with `$38` | | D16 | **BRAKE**: Z brake (fixed) |
+| A2 | **OUT14** (AUX5) | | D7 | spare (input only) |
+| A12 (DAC0) | spindle speed **0–3.3 V** | | | |
 
-The spindle speed is on D6 as PWM and on A12 as an analog level at the same
-time: 0 V at S0 and 3.3 V at the `$30` speed. The shield turns A12 into an
-isolated 0–10 V signal for the VFD.
+The spindle speed is on A12 as an analog level: 0 V at S0 and 3.3 V at the
+`$30` speed. The shield turns it into an isolated 0–10 V signal for the VFD.
+With `$38` > 0 it is also a PWM on D6, which is then not available as OUT13.
+
+## RS485 to the spindle VFD (D17–D19)
+
+For `$33` (see [Settings](Settings)). Half duplex, through an RS485
+transceiver — preferably an isolated one — whose driver enable and receiver
+enable (DE and ~RE, tied together) come from D17:
+
+| Signal | Pin |
+|---|---|
+| TX | D18 (Serial2) |
+| RX | D19 (Serial2) |
+| DE + ~RE | D17: high = transmit, low = receive |
+
+* Give DE a pull-down (10 k), so that the transceiver receives while the
+  GIGA boots.
+* A 120 Ω terminating resistor between A and B at both ends of the line;
+  connect the drive's A, B and signal ground.
+* Grbl switches the USART's receiver off while it sends, so a transceiver
+  that echoes does no harm.
+
+## Operator panel (A0, A1, A4–A6)
+
+Straight to the GIGA, not isolated: short wires only.
+
+| Signal | Pin | Wiring |
+|---|---|---|
+| potentiometer 1 | A0 | 10 k potentiometer from +3.3 V (through 100 Ω) to GND, wiper through 1 k, 100 nF at the pin |
+| potentiometer 2 | A1 | as potentiometer 1 |
+| START | A4 | button to GND; 10 k pull-up, 1 k + 100 nF |
+| HOLD | A5 | as START |
+| STOP | A6 | as START |
+
+The buttons are active low, with the pins' own pull-ups on as well. What
+the potentiometers set is `$44`/`$45`.
 
 ## Handwheel pendant (camera pins D54–D63)
 
@@ -81,7 +118,7 @@ The pendant runs on 24 V, so it also needs optocouplers. See
 | D68–D75 | used by the display connector |
 | SDA1 / SCL1 next to AREF | the touch controller and the RGB LED |
 | J3 pins 17/18 | the same bus (SCL1/SDA1) |
-| D0 / D1, D17–D21, D64–D67 | free, unused by the firmware |
+| D0 / D1, D20 / D21, A3, A7, D64–D67 | free, unused by the firmware |
 
 ## Drives
 

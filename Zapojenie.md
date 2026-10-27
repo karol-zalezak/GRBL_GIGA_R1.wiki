@@ -20,9 +20,11 @@
 
 ## Hlavný konektor 2×18 (D22–D53)
 
-Funkcie v zátvorkách sú predvolené. 20 vstupov a 12 výstupov sú univerzálne
+Funkcie v zátvorkách sú predvolené. 20 vstupov a 14 výstupov sú univerzálne
 kanály, takže funkciu možno presunúť na iný kanál v `$$` bez prepájania
-(pozri [Nastavenia](Nastavenia)).
+(pozri [Nastavenia](Nastavenia)). Predvolené hodnoty majú alarmy serv na
+IN17–IN20; aktualizácia firmvéru ponechá priradenie, ktoré doska už má,
+`$RST=$` nastaví predvolené.
 
 | Pin | Funkcia | | Pin | Funkcia |
 |---|---|---|---|---|
@@ -34,14 +36,14 @@ kanály, takže funkciu možno presunúť na iný kanál v `$$` bez prepájania
 | D33 | **krok Z** | | D32 | **IN6** (koncák Z+) |
 | D35 | **smer Z** | | D34 | **IN7** (koncák A−) |
 | D37 | **krok A** | | D36 | **IN8** (koncák A+) |
-| D39 | **smer A** | | D38 | **IN9** (alarm serva X) |
-| D41 | **enable driverov** | | D40 | **IN10** (alarm serva Y) |
-| D43 | **IN17** (bezpečnostné dvere) | | D42 | **IN11** (alarm serva Z) |
-| D45 | **IN18** (otáčky vretena dosiahnuté) | | D44 | **IN12** (alarm serva A) |
-| D47 | **IN19** (porucha vretena) | | D46 | **IN13** (sonda) |
-| D49 | **STOP**: kontakt bezpečnostného relé (pevné) | | D48 | **IN14** (tlačidlo reset) |
-| D51 | **IN20** (voľný) | | D50 | **IN15** (tlačidlo feed hold) |
-| D53 | **DRV PWR**: napájanie driverov je (pevné) | | D52 | **IN16** (tlačidlo cycle start) |
+| D39 | **smer A** | | D38 | **IN9** (sonda) |
+| D41 | **enable driverov** | | D40 | **IN10** (bezpečnostné dvere) |
+| D43 | **IN17** (alarm serva X) | | D42 | **IN11** (otáčky vretena dosiahnuté) |
+| D45 | **IN18** (alarm serva Y) | | D44 | **IN12** (porucha vretena) |
+| D47 | **IN19** (alarm serva Z) | | D46 | **IN13** (tlačidlo reset) |
+| D49 | **STOP**: kontakt bezpečnostného relé (pevné) | | D48 | **IN14** (tlačidlo feed hold) |
+| D51 | **IN20** (alarm serva A) | | D50 | **IN15** (tlačidlo cycle start) |
+| D53 | **DRV PWR**: napájanie driverov je (pevné) | | D52 | **IN16** (voľný) |
 
 ## Horný konektor a analóg
 
@@ -53,12 +55,46 @@ kanály, takže funkciu možno presunúť na iný kanál v `$$` bez prepájania
 | D10 | **OUT4** (chladenie mist, `M7`) | | D2 | **OUT10** (reset alarmu serv) |
 | D9 | **OUT5** (AUX0, odsávanie) | | D14 | **OUT11** (reset poruchy meniča) |
 | D8 | **OUT6** (AUX1) | | D15 | **OUT12** (AUX4) |
-| D6 | **PWM** vretena (1 kHz) | | D16 | **BRAKE**: brzda Z (pevné) |
-| A12 (DAC0) | otáčky vretena **0–3,3 V** | | D7 | rezerva (len vstup) |
+| D6 | **OUT13**, alebo **PWM** vretena (1 kHz) s `$38` | | D16 | **BRAKE**: brzda Z (pevné) |
+| A2 | **OUT14** (AUX5) | | D7 | rezerva (len vstup) |
+| A12 (DAC0) | otáčky vretena **0–3,3 V** | | | |
 
-Otáčky vretena sú naraz na D6 ako PWM a na A12 ako analógová úroveň: 0 V pri
-S0 a 3,3 V pri otáčkach `$30`. Shield z A12 spraví izolovaný signál 0–10 V pre
-menič.
+Otáčky vretena sú na A12 ako analógová úroveň: 0 V pri S0 a 3,3 V pri
+otáčkach `$30`. Shield z nej spraví izolovaný signál 0–10 V pre menič. Pri
+`$38` > 0 sú zároveň PWM na D6, ktorý potom nie je k dispozícii ako OUT13.
+
+## RS485 k meniču vretena (D17–D19)
+
+Pre `$33` (pozri [Nastavenia](Nastavenia)). Polovičný duplex cez budič
+RS485 — najlepšie izolovaný —, ktorého povolenie budiča a prijímača (DE
+a ~RE, spojené) ide z D17:
+
+| Signál | Pin |
+|---|---|
+| TX | D18 (Serial2) |
+| RX | D19 (Serial2) |
+| DE + ~RE | D17: 1 = vysielanie, 0 = príjem |
+
+* DE potrebuje pull-down (10 k), aby budič prijímal, kým GIGA štartuje.
+* Zakončovací odpor 120 Ω medzi A a B na oboch koncoch vedenia; s meničom
+  prepoj A, B a signálovú zem.
+* Grbl počas vysielania vypína prijímač USART, takže budič s ozvenou
+  neprekáža.
+
+## Panel obsluhy (A0, A1, A4–A6)
+
+Priamo na GIGA, bez izolácie: len krátke vodiče.
+
+| Signál | Pin | Zapojenie |
+|---|---|---|
+| potenciometer 1 | A0 | potenciometer 10 k z +3,3 V (cez 100 Ω) na GND, bežec cez 1 k, 100 nF na pine |
+| potenciometer 2 | A1 | ako potenciometer 1 |
+| START | A4 | tlačidlo na GND; pull-up 10 k, 1 k + 100 nF |
+| HOLD | A5 | ako START |
+| STOP | A6 | ako START |
+
+Tlačidlá sú aktívne v nule, zapnuté sú aj vlastné pull-upy pinov. Čo
+nastavujú potenciometre, určuje `$44`/`$45`.
 
 ## Ručné koliesko (piny kamery D54–D63)
 
@@ -82,7 +118,7 @@ pendantu EHDW-BG6L je na stránke [Ručné koliesko](Ručné-koliesko).
 | D68–D75 | používa ich konektor displeja |
 | SDA1 / SCL1 vedľa AREF | dotykový radič a RGB dióda |
 | piny 17/18 konektora J3 | tá istá zbernica (SCL1/SDA1) |
-| D0 / D1, D17–D21, D64–D67 | voľné, firmvér ich nepoužíva |
+| D0 / D1, D20 / D21, A3, A7, D64–D67 | voľné, firmvér ich nepoužíva |
 
 ## Drivery
 
