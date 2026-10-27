@@ -106,20 +106,25 @@ is S / `$30` × `$37` (S limited to `$31`–`$30`, scaled by the override).
 Every 100 ms Grbl reads the drive's status: its output frequency is "at
 speed" for `$52`/`$53` (instead of the relay), its error code is a VFD fault
 (`ALARM:19`). A drive that does not answer while the spindle should or may
-run, refuses a command or does not follow it is `ALARM:23`.
+run, refuses a command, does not follow it or stops by itself (its keypad
+STOP) is `ALARM:23`.
 
-The first profile is **Delta** (MS300, C2000, VFD-E). Set the drive:
+The first profile is **Delta** (MS300, C2000, VFD-E). Set the drive — the
+VFD-E numbers some parameters differently:
 
-| Delta parameter | Value |
-|---|---|
-| `00-20` frequency source | 1 (RS485) |
-| `00-21` run command source | 2 (RS485) |
-| `09-00` address | `$34` |
-| `09-01` baud rate, kbps | `$35` / 1000 |
-| `09-02` on a communication loss | 1 or 2 (ramp or coast to a stop) |
-| `09-03` communication timeout | 3.0 s |
-| `09-04` frame | 12 + `$36` (13 = 8N2) |
-| `01-00` highest frequency | at least `$37` |
+| | MS300 / C2000 | VFD-E |
+|---|---|---|
+| frequency source RS485 | `00-20`=1 | `02-00`=3 |
+| run command source RS485 | `00-21`=2 | `02-01`=3 (keeps the keypad STOP) |
+| address = `$34` | `09-00` | `09-00` |
+| baud rate = `$35` | `09-01` in kbps (9.6) | `09-01`: 0 4800, 1 9600, 2 19200, 3 38400 |
+| on a communication loss: ramp or coast to a stop | `09-02`=1 or 2 | `09-02`=1 or 2 (3, the factory setting, keeps running) |
+| communication timeout | `09-03`=3.0 s | `09-03`=3.0 s |
+| RTU frame = `$36` | `09-04` = 12 + `$36` (13 = 8N2) | `09-04`: 6 8N1, 3 8N2, 4 8E1, 5 8O1, 7 8E2, 8 8O2 (factory 0 is ASCII) |
+| highest frequency, at least `$37` | `01-00` | `01-00` |
+
+On the VFD-E the RS485 is its RJ-45 socket: pin 5 SG+ to A, pin 4 SG− to B,
+pin 3 GND (not on the VFD\*E\*C models).
 
 `$VFD` shows the link, what Grbl wants and what the drive reports;
 `$VFD=R2100,4` reads and `$VFD=W2000,12` writes drive registers
@@ -164,7 +169,7 @@ Ctrl-X. This port adds:
 | `$TOUCH=x,y[,ms[,delay]]` | presses the touch screen, for tests |
 | `$TIN=n,v[,ms]`, `$TSW=n,X+5` | test hooks: pull an input, or make a virtual limit switch |
 | `$TMPG=axis,step`, `$TMPW=n[,rate]` | test hooks: set the handwheel's selectors, turn its wheel |
-| `$TVFD=mode[,code]` | test hook: a simulated Delta drive instead of the RS485 port (1 healthy, 2 fault, 3 silent, 4 broken answers, 5 keypad, 0 off) |
+| `$TVFD=mode[,code]` | test hook: a simulated Delta drive instead of the RS485 port (1 healthy, 2 fault, 3 silent, 4 broken answers, 5 keypad, 6 its keypad STOP once, 0 off) |
 | `$TPNL=mask[,ms]`, `$TPOT=n,value` | test hooks: press the panel buttons (1 START, 2 HOLD, 4 STOP), set a potentiometer's reading (0–4095, −1 = the pin) |
 | `$SPLASH[=ms]` | shows the splash screen again |
 

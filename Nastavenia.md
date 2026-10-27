@@ -107,20 +107,25 @@ je S / `$30` × `$37` (S obmedzené na `$31`–`$30`, so zarátanou korekciou).
 Každých 100 ms Grbl prečíta stav meniča: jeho výstupná frekvencia je
 „otáčky dosiahnuté“ pre `$52`/`$53` (namiesto relé), jeho kód poruchy je
 porucha meniča (`ALARM:19`). Menič, ktorý neodpovedá, kým vreteno má alebo
-môže bežať, odmietne povel alebo neposlúcha, je `ALARM:23`.
+môže bežať, odmietne povel, neposlúcha alebo zastaví sám (STOP na jeho
+klávesnici), je `ALARM:23`.
 
-Prvý profil je **Delta** (MS300, C2000, VFD-E). Nastavenie meniča:
+Prvý profil je **Delta** (MS300, C2000, VFD-E). Nastavenie meniča — VFD-E
+niektoré parametre čísluje inak:
 
-| Parameter Delta | Hodnota |
-|---|---|
-| `00-20` zdroj frekvencie | 1 (RS485) |
-| `00-21` zdroj povelu na chod | 2 (RS485) |
-| `09-00` adresa | `$34` |
-| `09-01` rýchlosť, kbps | `$35` / 1000 |
-| `09-02` pri strate komunikácie | 1 alebo 2 (dobeh rampou alebo voľným dobehom) |
-| `09-03` časový limit komunikácie | 3,0 s |
-| `09-04` rámec | 12 + `$36` (13 = 8N2) |
-| `01-00` najvyššia frekvencia | aspoň `$37` |
+| | MS300 / C2000 | VFD-E |
+|---|---|---|
+| zdroj frekvencie RS485 | `00-20`=1 | `02-00`=3 |
+| zdroj povelu na chod RS485 | `00-21`=2 | `02-01`=3 (nechá STOP na klávesnici) |
+| adresa = `$34` | `09-00` | `09-00` |
+| rýchlosť = `$35` | `09-01` v kbps (9,6) | `09-01`: 0 4800, 1 9600, 2 19200, 3 38400 |
+| pri strate komunikácie: dobeh rampou alebo voľným dobehom | `09-02`=1 alebo 2 | `09-02`=1 alebo 2 (3, výrobné nastavenie, beží ďalej) |
+| časový limit komunikácie | `09-03`=3,0 s | `09-03`=3,0 s |
+| rámec RTU = `$36` | `09-04` = 12 + `$36` (13 = 8N2) | `09-04`: 6 8N1, 3 8N2, 4 8E1, 5 8O1, 7 8E2, 8 8O2 (výrobné 0 je ASCII) |
+| najvyššia frekvencia, aspoň `$37` | `01-00` | `01-00` |
+
+Pri VFD-E je RS485 na jeho zásuvke RJ-45: pin 5 SG+ na A, pin 4 SG− na B,
+pin 3 GND (nie pri modeloch VFD\*E\*C).
 
 `$VFD` ukáže spojenie, čo Grbl chce a čo hlási menič; `$VFD=R2100,4` číta
 a `$VFD=W2000,12` zapisuje registre meniča (šestnástkovo). Nie v laserovom
@@ -164,7 +169,7 @@ a Ctrl-X. Tento port pridáva:
 | `$TOUCH=x,y[,ms[,delay]]` | stlačí dotykovú obrazovku, na testy |
 | `$TIN=n,v[,ms]`, `$TSW=n,X+5` | testovacie háčiky: stiahnutie vstupu, virtuálny koncový spínač |
 | `$TMPG=os,krok`, `$TMPW=n[,rýchlosť]` | testovacie háčiky: prepínače kolieska, otočenie kolieskom |
-| `$TVFD=režim[,kód]` | testovací háčik: simulovaný menič Delta namiesto portu RS485 (1 zdravý, 2 porucha, 3 nemý, 4 pokazené odpovede, 5 klávesnica, 0 vyp.) |
+| `$TVFD=režim[,kód]` | testovací háčik: simulovaný menič Delta namiesto portu RS485 (1 zdravý, 2 porucha, 3 nemý, 4 pokazené odpovede, 5 klávesnica, 6 raz STOP na jeho klávesnici, 0 vyp.) |
 | `$TPNL=maska[,ms]`, `$TPOT=n,hodnota` | testovacie háčiky: stlačenie tlačidiel panela (1 START, 2 HOLD, 4 STOP), hodnota potenciometra (0–4095, −1 = pin) |
 | `$SPLASH[=ms]` | znova ukáže úvodnú obrazovku |
 

@@ -32,7 +32,7 @@ Displej ukazuje text alarmu alebo chyby v riadku správ.
 | `ALARM:20` | **Homing narazil na vzdialený spínač**, na nesprávnom konci. | Oprav `$23`, alebo sú vodiče dvoch spínačov prehodené. |
 | `ALARM:21` | **Program z USB kľúča zastavený chybou G-kódu.** | `$F` alebo stránka FILE ukáže riadok a chybu. Oprav súbor. |
 | `ALARM:22` | **Drivery stratili napájanie** (D53, `$94=1`). Poloha je stratená. | Obnov napájanie a počkaj `$95` ms (dovtedy `$H`/`$X` vracajú `error:50`). Potom homing `$H`. |
-| `ALARM:23` | **Meniču cez RS485** (`$33`) sa nedá zveriť vreteno: neodpovedá, kým vreteno má alebo ešte môže bežať, odmietol povel, alebo sa 1 s nerozbehne, nezastaví či neprevezme frekvenciu. Stroj zastal riadene, poloha zostala. | `$VFD` ukáže prečo (`link=`, `trouble=`, `remote=`). Skontroluj zapojenie, `$34`–`$36` voči `09-00`/`09-01`/`09-04` meniča a `00-20`/`00-21` = RS485. Kým menič znova neodpovie, `$X`/`$H` vracajú `error:51`. |
+| `ALARM:23` | **Meniču cez RS485** (`$33`) sa nedá zveriť vreteno: neodpovedá, kým vreteno má alebo ešte môže bežať, odmietol povel, alebo sa 1 s nerozbehne, nezastaví či neprevezme frekvenciu, alebo bežal podľa povelu a potom zastavil sám (STOP na jeho klávesnici: Grbl ho znova nerozbehne). Stroj zastal riadene, poloha zostala. | `$VFD` ukáže prečo (`link=`, `trouble=` 1 nemý, 2 odmietol, 3 neposlúcha, 4 zastavil sám, `remote=`). Skontroluj zapojenie, `$34`–`$36` voči `09-00`/`09-01`/`09-04` meniča a zdroje frekvencie a chodu = RS485 (`00-20`/`00-21`, pri VFD-E `02-00`/`02-01`). Kým menič znova neodpovie, `$X`/`$H` vracajú `error:51`. |
 
 ## Chyby, ktoré pridáva tento port
 
@@ -50,7 +50,7 @@ Displej ukazuje text alarmu alebo chyby v riadku správ.
 | `error:48` | Beží program z USB kľúča. Prijmú sa len príkazy `$` na čítanie a `$FS`. |
 | `error:49` | Displej nemôže spustiť program, kým PC posiela riadky. |
 | `error:50` | `$H`/`$X` odmietnuté: drivery nemajú napájanie, alebo ešte nie je späť `$95` ms. |
-| `error:51` | Menič cez RS485 neodpovedá, odmieta alebo neposlúcha (pozri `ALARM:23`); aj keď `$VFD=R`/`W` nedostane odpoveď. |
+| `error:51` | Menič cez RS485 neodpovedá, odmieta, neposlúcha alebo zastavil sám (pozri `ALARM:23`); aj keď `$VFD=R`/`W` nedostane odpoveď. |
 | `error:52` | `$VFD=R`/`W`: menič odpovedal výnimkou Modbus (`[MSG:VFD exception n]`: 1 funkcia, 2 register, 3 hodnota). |
 
 ## Chyby z pôvodného Grbl
@@ -108,7 +108,7 @@ Displej ukazuje text alarmu alebo chyby v riadku správ.
   bez alarmu.
 * **Vreteno sa cez RS485 nerozbehne a `$VFD` píše `remote=0`.** Menič berie
   frekvenciu alebo povel na chod z klávesnice: nastav `00-20` a `00-21` na
-  RS485.
+  RS485 (pri VFD-E `02-00`=3 a `02-01`=3).
 * **Dotykové tlačidlo nič nerobí.**
   * Možno ho treba podržať: HOME a ALL=0 1 s, X=0 … A=0 0,8 s, UNLOCK a AUX
     0,5 s. Riadok správ ukáže radu.

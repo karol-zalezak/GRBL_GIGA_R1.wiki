@@ -33,7 +33,7 @@ The display shows the text of the alarm or error on its message line.
 | `ALARM:20` | **Homing hit the far switch**, the one at the wrong end. | Fix `$23`, or the wires of the two switches are swapped. |
 | `ALARM:21` | **USB program stopped on a G-code error.** | `$F` or the FILE page shows the line and the error. Fix the file. |
 | `ALARM:22` | **The drives lost their supply** (D53, `$94=1`). The position is lost. | Restore the supply and wait `$95` ms (until then `$H`/`$X` give `error:50`). Then home with `$H`. |
-| `ALARM:23` | **The VFD over RS485** (`$33`) cannot be trusted with the spindle: it does not answer while the spindle should or may still run, it refused a command, or it does not run, stop or take the frequency as told for 1 s. The machine stopped under control; the position is kept. | `$VFD` shows why (`link=`, `trouble=`, `remote=`). Check the wiring, `$34`–`$36` against the drive's `09-00`/`09-01`/`09-04`, and `00-20`/`00-21` = RS485. Until the drive answers again, `$X`/`$H` give `error:51`. |
+| `ALARM:23` | **The VFD over RS485** (`$33`) cannot be trusted with the spindle: it does not answer while the spindle should or may still run, it refused a command, or it does not run, stop or take the frequency as told for 1 s, or it ran as told and then stopped by itself (its keypad STOP: Grbl does not start it again). The machine stopped under control; the position is kept. | `$VFD` shows why (`link=`, `trouble=` 1 silent, 2 refused, 3 not following, 4 stopped by itself, `remote=`). Check the wiring, `$34`–`$36` against the drive's `09-00`/`09-01`/`09-04`, and the frequency and run sources = RS485 (`00-20`/`00-21`, on the VFD-E `02-00`/`02-01`). Until the drive answers again, `$X`/`$H` give `error:51`. |
 
 ## Errors this port adds
 
@@ -51,7 +51,7 @@ The display shows the text of the alarm or error on its message line.
 | `error:48` | A program from the USB stick is running. Only read-only `$` commands and `$FS` are accepted. |
 | `error:49` | The display cannot start a program while the PC is sending lines. |
 | `error:50` | `$H`/`$X` refused: the drives have no supply, or the supply has not been back for `$95` ms yet. |
-| `error:51` | The VFD over RS485 does not answer, refuses or does not follow (see `ALARM:23`); also when `$VFD=R`/`W` gets no answer. |
+| `error:51` | The VFD over RS485 does not answer, refuses, does not follow or stopped by itself (see `ALARM:23`); also when `$VFD=R`/`W` gets no answer. |
 | `error:52` | `$VFD=R`/`W`: the drive answered with a Modbus exception (`[MSG:VFD exception n]`: 1 function, 2 register, 3 value). |
 
 ## Upstream Grbl errors
@@ -109,7 +109,7 @@ The display shows the text of the alarm or error on its message line.
   position kept, no alarm.
 * **The spindle does not start over RS485 and `$VFD` says `remote=0`.** The
   drive takes its frequency or run command from its keypad: set `00-20`
-  and `00-21` to RS485.
+  and `00-21` to RS485 (on the VFD-E `02-00`=3 and `02-01`=3).
 * **A touch button does nothing.**
   * It may need to be held: HOME and ALL=0 for 1 s, X=0 … A=0 for 0.8 s,
     UNLOCK and AUX for 0.5 s. The message line gives a hint.
