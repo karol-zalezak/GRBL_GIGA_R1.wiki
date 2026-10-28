@@ -49,7 +49,7 @@ has its own bit in `$79` instead.
 | `$35` | VFD baud rate (1200–115200) | 9600 |
 | `$36` | VFD frame: 0 8N1, 1 8N2, 2 8E1, 3 8O1, 4 8E2, 5 8O2 | 1 |
 | `$37` | VFD frequency at S = `$30`, Hz | 400 |
-| `$38` | spindle PWM on OUT13 (D6): 0 off, 1 on, 2 inverted | 0 |
+| `$38` | spindle PWM on OUT7 (D6): 0 off, 1 on, 2 inverted | 0 |
 | `$39` | operator panel buttons START / HOLD / STOP (A4–A6) | 1 |
 | `$40` | kinematics: 0 Cartesian, 1 CoreXY | 0 |
 | `$41` | CoreXY: `$110`/`$120` limit 0 each motor, 1 the head's axes | 0 |
@@ -91,7 +91,7 @@ has its own bit in `$79` instead.
 
 Channel 0 means "not used". The same channel cannot carry two functions
 (`error:42`), except the minus and plus limits of one axis, which then work
-as two switches in series. OUT1–OUT14 can be used; OUT13 only while `$38=0`.
+as two switches in series. OUT1–OUT14 can be used; OUT7 only while `$38=0`.
 
 The default inputs are those of shield v4, with the servo alarms on
 IN17–IN20. They apply to new settings (`$RST=$`): a firmware update keeps
@@ -130,12 +130,12 @@ pin 3 GND (not on the VFD\*E\*C models).
 `$VFD=R2100,4` reads and `$VFD=W2000,12` writes drive registers
 (hexadecimal). Not with laser mode.
 
-## PWM on OUT13 (`$38`)
+## PWM on OUT7 (`$38`)
 
 The spindle speed is always on A12 (0–3.3 V). A PWM carrier (1 kHz) on D6
-needs `$38`: **0** off, D6 is the output OUT13 (default); **1** PWM; **2**
+needs `$38`: **0** off, D6 is the output OUT7 (default); **1** PWM; **2**
 PWM inverted at the pin, for a TTL PWM input behind an output that sinks to
-0 V. While the PWM is on, no function can be put on OUT13 (`error:42`).
+0 V. While the PWM is on, no function can be put on OUT7 (`error:42`).
 Laser mode (`$32`) needs the PWM (`error:17`).
 
 ## Operator panel (`$39`, `$44`, `$45`)
@@ -183,6 +183,7 @@ None of the test hooks survives a power cycle.
 | 22 | added `$94`, `$95` (driver power). Version 21 is taken over. |
 | 23 | added `$96`–`$98` (handwheel). Versions 21 and 22 are taken over. |
 | 24 | added `$33`–`$37` (spindle VFD over RS485). Versions 21–23 are taken over. |
-| 25 | added `$38` (PWM on OUT13), `$39`, `$44`, `$45` (operator panel). Versions 21–24 are taken over; with laser mode on, `$38` becomes 1. |
+| 25 | added `$38` (PWM on D6), `$39`, `$44`, `$45` (operator panel). Versions 21–24 are taken over; with laser mode on, `$38` becomes 1. |
+| 26 | the outputs numbered in shield v4's terminal order: D6 OUT13 → OUT7, D5 D4 D3 D2 D14 D15 OUT7–OUT12 → OUT8–OUT13. Versions 21–25 are taken over with every function (`$80`–`$92`) and inversion (`$93`) on its pin. |
 
 The display shows the settings version on the splash screen.

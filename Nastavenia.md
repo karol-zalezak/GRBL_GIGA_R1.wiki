@@ -49,7 +49,7 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$35` | rýchlosť RS485 (1200–115200) | 9600 |
 | `$36` | rámec RS485: 0 8N1, 1 8N2, 2 8E1, 3 8O1, 4 8E2, 5 8O2 | 1 |
 | `$37` | frekvencia meniča pri S = `$30`, Hz | 400 |
-| `$38` | PWM vretena na OUT13 (D6): 0 vyp., 1 zap., 2 obrátené | 0 |
+| `$38` | PWM vretena na OUT7 (D6): 0 vyp., 1 zap., 2 obrátené | 0 |
 | `$39` | tlačidlá panela obsluhy START / HOLD / STOP (A4–A6) | 1 |
 | `$40` | kinematika: 0 karteziánska, 1 CoreXY | 0 |
 | `$41` | CoreXY: `$110`/`$120` obmedzujú 0 každý motor, 1 osi hlavy | 0 |
@@ -91,7 +91,7 @@ vstup má namiesto toho vlastný bit v `$79`.
 
 Kanál 0 znamená „nepoužité“. Ten istý kanál nemôže niesť dve funkcie
 (`error:42`), okrem mínusového a plusového koncáka jednej osi, ktoré potom
-fungujú ako dva spínače v sérii. Použiť sa dajú OUT1–OUT14; OUT13 len pri
+fungujú ako dva spínače v sérii. Použiť sa dajú OUT1–OUT14; OUT7 len pri
 `$38=0`.
 
 Predvolené vstupy sú tie zo shieldu v4, s alarmami serv na IN17–IN20.
@@ -131,12 +131,12 @@ pin 3 GND (nie pri modeloch VFD\*E\*C).
 a `$VFD=W2000,12` zapisuje registre meniča (šestnástkovo). Nie v laserovom
 režime.
 
-## PWM na OUT13 (`$38`)
+## PWM na OUT7 (`$38`)
 
 Otáčky vretena sú vždy na A12 (0–3,3 V). PWM (1 kHz) na D6 treba zapnúť
-nastavením `$38`: **0** vypnuté, D6 je výstup OUT13 (predvolené); **1** PWM;
+nastavením `$38`: **0** vypnuté, D6 je výstup OUT7 (predvolené); **1** PWM;
 **2** PWM obrátené na pine, pre vstup PWM s TTL úrovňou za výstupom, ktorý
-spína proti 0 V. Kým je PWM zapnuté, na OUT13 sa nedá dať žiadna funkcia
+spína proti 0 V. Kým je PWM zapnuté, na OUT7 sa nedá dať žiadna funkcia
 (`error:42`). Laserový režim (`$32`) potrebuje PWM (`error:17`).
 
 ## Panel obsluhy (`$39`, `$44`, `$45`)
@@ -183,6 +183,7 @@ a Ctrl-X. Tento port pridáva:
 | 22 | pribudli `$94`, `$95` (napájanie driverov). Verzia 21 sa prevezme. |
 | 23 | pribudli `$96`–`$98` (ručné koliesko). Verzie 21 a 22 sa prevezmú. |
 | 24 | pribudli `$33`–`$37` (menič vretena cez RS485). Verzie 21–23 sa prevezmú. |
-| 25 | pribudli `$38` (PWM na OUT13), `$39`, `$44`, `$45` (panel obsluhy). Verzie 21–24 sa prevezmú; so zapnutým laserovým režimom bude `$38` 1. |
+| 25 | pribudli `$38` (PWM na D6), `$39`, `$44`, `$45` (panel obsluhy). Verzie 21–24 sa prevezmú; so zapnutým laserovým režimom bude `$38` 1. |
+| 26 | výstupy očíslované v poradí svoriek shieldu v4: D6 OUT13 → OUT7, D5 D4 D3 D2 D14 D15 OUT7–OUT12 → OUT8–OUT13. Verzie 21–25 sa prevezmú s každou funkciou (`$80`–`$92`) aj inverziou (`$93`) na svojom pine. |
 
 Displej ukazuje verziu nastavení na úvodnej obrazovke.

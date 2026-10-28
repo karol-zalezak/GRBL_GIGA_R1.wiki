@@ -41,7 +41,7 @@ Displej ukazuje text alarmu alebo chyby v riadku správ.
 | `error:39` | `M3`/`M4` odmietnuté: klieština je otvorená. |
 | `error:40` | Odmietnuté, kým je centrálne STOP aktívne, alebo po ňom až do resetu. |
 | `error:41` | Posuv smerom ku koncovému spínaču, ktorý je zopnutý. Posuň os opačne. |
-| `error:42` | Tento I/O kanál už nesie inú funkciu — alebo je to OUT13, kým je PWM vretena (`$38`). |
+| `error:42` | Tento I/O kanál už nesie inú funkciu — alebo je to OUT7, kým je PWM vretena (`$38`). |
 | `error:43` | Odmietnuté, kým je vstup poruchy meniča aktívny. |
 | `error:44` | Klieština sa teraz nesmie otvoriť: vreteno beží alebo dobieha (`$51`), stroj sa hýbe, alebo je STOP aktívne. |
 | `error:45` | `$H`: os nemá koncový spínač na konci, na ktorý ju posiela `$23`. |

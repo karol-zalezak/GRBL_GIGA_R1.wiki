@@ -48,19 +48,24 @@ has, `$RST=$` applies the defaults.
 
 | Pin | Function | | Pin | Function |
 |---|---|---|---|---|
-| D13 | **OUT1** (spindle FWD, `M3`) | | D5 | **OUT7** (AUX2) |
-| D12 | **OUT2** (spindle REV, `M4`) | | D4 | **OUT8** (AUX3) |
-| D11 | **OUT3** (flood, `M8`) | | D3 | **OUT9** (collet) |
-| D10 | **OUT4** (mist, `M7`) | | D2 | **OUT10** (servo alarm reset) |
-| D9 | **OUT5** (AUX0, dust extraction) | | D14 | **OUT11** (VFD fault reset) |
-| D8 | **OUT6** (AUX1) | | D15 | **OUT12** (AUX4) |
-| D6 | **OUT13**, or the spindle **PWM** (1 kHz) with `$38` | | D16 | **BRAKE**: Z brake (fixed) |
+| D13 | **OUT1** (spindle FWD, `M3`) | | D5 | **OUT8** (AUX2) |
+| D12 | **OUT2** (spindle REV, `M4`) | | D4 | **OUT9** (AUX3) |
+| D11 | **OUT3** (flood, `M8`) | | D3 | **OUT10** (collet) |
+| D10 | **OUT4** (mist, `M7`) | | D2 | **OUT11** (servo alarm reset) |
+| D9 | **OUT5** (AUX0, dust extraction) | | D14 | **OUT12** (VFD fault reset) |
+| D8 | **OUT6** (AUX1) | | D15 | **OUT13** (AUX4) |
+| D6 | **OUT7**, or the spindle **PWM** (1 kHz) with `$38` | | D16 | **BRAKE**: Z brake (fixed) |
 | A2 | **OUT14** (AUX5) | | D7 | spare (input only) |
 | A12 (DAC0) | spindle speed **0–3.3 V** | | | |
 
 The spindle speed is on A12 as an analog level: 0 V at S0 and 3.3 V at the
 `$30` speed. The shield turns it into an isolated 0–10 V signal for the VFD.
-With `$38` > 0 it is also a PWM on D6, which is then not available as OUT13.
+With `$38` > 0 it is also a PWM on D6, which is then not available as OUT7.
+
+The output numbers follow shield v4's terminals: J19 = OUT1–OUT7, J20 =
+OUT8–OUT14. Until settings version 26 D6 was OUT13 and D5–D15 were
+OUT7–OUT12; an update moves every function and inversion along, so each
+stays on its pin.
 
 ## RS485 to the spindle VFD (D17–D19)
 

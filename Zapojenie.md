@@ -49,19 +49,24 @@ IN17–IN20; aktualizácia firmvéru ponechá priradenie, ktoré doska už má,
 
 | Pin | Funkcia | | Pin | Funkcia |
 |---|---|---|---|---|
-| D13 | **OUT1** (vreteno FWD, `M3`) | | D5 | **OUT7** (AUX2) |
-| D12 | **OUT2** (vreteno REV, `M4`) | | D4 | **OUT8** (AUX3) |
-| D11 | **OUT3** (chladenie flood, `M8`) | | D3 | **OUT9** (klieština) |
-| D10 | **OUT4** (chladenie mist, `M7`) | | D2 | **OUT10** (reset alarmu serv) |
-| D9 | **OUT5** (AUX0, odsávanie) | | D14 | **OUT11** (reset poruchy meniča) |
-| D8 | **OUT6** (AUX1) | | D15 | **OUT12** (AUX4) |
-| D6 | **OUT13**, alebo **PWM** vretena (1 kHz) s `$38` | | D16 | **BRAKE**: brzda Z (pevné) |
+| D13 | **OUT1** (vreteno FWD, `M3`) | | D5 | **OUT8** (AUX2) |
+| D12 | **OUT2** (vreteno REV, `M4`) | | D4 | **OUT9** (AUX3) |
+| D11 | **OUT3** (chladenie flood, `M8`) | | D3 | **OUT10** (klieština) |
+| D10 | **OUT4** (chladenie mist, `M7`) | | D2 | **OUT11** (reset alarmu serv) |
+| D9 | **OUT5** (AUX0, odsávanie) | | D14 | **OUT12** (reset poruchy meniča) |
+| D8 | **OUT6** (AUX1) | | D15 | **OUT13** (AUX4) |
+| D6 | **OUT7**, alebo **PWM** vretena (1 kHz) s `$38` | | D16 | **BRAKE**: brzda Z (pevné) |
 | A2 | **OUT14** (AUX5) | | D7 | rezerva (len vstup) |
 | A12 (DAC0) | otáčky vretena **0–3,3 V** | | | |
 
 Otáčky vretena sú na A12 ako analógová úroveň: 0 V pri S0 a 3,3 V pri
 otáčkach `$30`. Shield z nej spraví izolovaný signál 0–10 V pre menič. Pri
-`$38` > 0 sú zároveň PWM na D6, ktorý potom nie je k dispozícii ako OUT13.
+`$38` > 0 sú zároveň PWM na D6, ktorý potom nie je k dispozícii ako OUT7.
+
+Čísla výstupov idú podľa svoriek shieldu v4: J19 = OUT1–OUT7, J20 =
+OUT8–OUT14. Do verzie nastavení 26 bol D6 OUT13 a D5–D15 OUT7–OUT12;
+aktualizácia presunie každú funkciu aj inverziu spolu s nimi, takže každá
+zostane na svojom pine.
 
 ## RS485 k meniču vretena (D17–D19)
 

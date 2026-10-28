@@ -42,7 +42,7 @@ The display shows the text of the alarm or error on its message line.
 | `error:39` | `M3`/`M4` refused: the collet is open. |
 | `error:40` | Refused while the central STOP is active, or after it until a reset. |
 | `error:41` | A jog towards a limit switch that is closed. Jog the other way. |
-| `error:42` | That I/O channel already carries another function — or it is OUT13 while it is the spindle PWM (`$38`). |
+| `error:42` | That I/O channel already carries another function — or it is OUT7 while it is the spindle PWM (`$38`). |
 | `error:43` | Refused while the VFD fault input is active. |
 | `error:44` | The collet may not open now: the spindle is running or running down (`$51`), the machine is moving, or STOP is active. |
 | `error:45` | `$H`: an axis has no limit switch at the end that `$23` homes it to. |

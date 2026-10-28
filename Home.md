@@ -30,7 +30,7 @@ on the screen.
   * Z brake sequencing.
 * **Spindle:**
   * FWD/REV outputs, with the speed as a 0–3.3 V analog level and, with
-    `$38`, as PWM on OUT13 (D6);
+    `$38`, as PWM on OUT7 (D6);
   * the VFD's at-speed and fault relays, or the VFD over RS485 (Modbus RTU,
     Delta first);
   * a pneumatic collet, and `M6` as a pause for a manual tool change.

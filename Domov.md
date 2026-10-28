@@ -29,7 +29,7 @@ posúva ručné koliesko a každé nastavenie sa dá upraviť na obrazovke.
   * postupnosť brzdy Z.
 * **Vreteno:**
   * výstupy FWD/REV, otáčky ako analógová úroveň 0–3,3 V a s `$38` aj ako
-    PWM na OUT13 (D6);
+    PWM na OUT7 (D6);
   * relé meniča „otáčky dosiahnuté“ a „porucha“, alebo menič cez RS485
     (Modbus RTU, zatiaľ Delta);
   * pneumatická klieština a `M6` ako pauza na ručnú výmenu nástroja.
