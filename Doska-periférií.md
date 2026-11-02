@@ -13,7 +13,7 @@ konektoroch GIGA a dáva toto všetko za izoláciu, v dvoch doménach:
 | Doména | Čo do nej patrí |
 |---|---|
 | **Logická, neizolovaná** | GIGA, budiče liniek STEP/DIR/ENABLE, USB linka do PC |
-| **Poľná 24 V, izolovaná** | vstupy IN1–IN20, STOP, DRV PWR, výstupy OUT1–OUT12, BRAKE, 0–10 V, pendant |
+| **Poľná 24 V, izolovaná** | vstupy IN1–IN20, STOP, STOP1, DRV PWR, výstupy OUT1–OUT12, BRAKE, 0–10 V, pendant |
 
 * **Napájanie:** jeden zdroj 24 V. Logika dostáva 5 V z izolovaného DC/DC
   meniča.

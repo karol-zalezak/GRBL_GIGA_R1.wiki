@@ -78,13 +78,15 @@ a Z.
    * Všetkých osem koncákov NC na IN1–IN8: `$79=255`.
    * Pridať STOP NC: + 1048576 (bit 20).
    * Pridať invertovaný vstup napájania driverov: + 2097152 (bit 21).
+   * Pridať STOP1 NC: + 4194304 (bit 22).
 
 ## 6. Centrálne STOP a napájanie driverov
 
 * **STOP (D49):** zapoj signálny kontakt bezpečnostného relé. Potom nastav
   `$57=1` a stlač núdzové zastavenie. Grbl musí odpovedať `ALARM:18`
   a displej musí ukázať červený pruh E-STOP. Uvoľni STOP, daj reset (Ctrl-X
-  alebo RESET) a potom `$X`. Podrobnosti sú na stránke
+  alebo RESET) a potom `$X`. S druhým kontaktom relé na D23 (STOP1) nastav
+  `$57=2` a over, že vypne aj každý kontakt sám. Podrobnosti sú na stránke
   [Bezpečnosť](Bezpečnosť).
 * **Napájanie driverov (D53):** zapoj snímanie napájania driverov. Potom
   nastav `$94=1` a `$95` na čas štartu tvojich driverov (predvolene

@@ -14,7 +14,7 @@ in two domains:
 | Domain | What belongs to it |
 |---|---|
 | **Logic, not isolated** | GIGA, STEP/DIR/ENABLE line drivers, the USB link to the PC |
-| **Field 24 V, isolated** | inputs IN1–IN20, STOP, DRV PWR, outputs OUT1–OUT12, BRAKE, 0–10 V, the pendant |
+| **Field 24 V, isolated** | inputs IN1–IN20, STOP, STOP1, DRV PWR, outputs OUT1–OUT12, BRAKE, 0–10 V, the pendant |
 
 * **Power:** one 24 V supply. The logic gets 5 V from an isolated DC/DC
   converter.

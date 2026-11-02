@@ -28,7 +28,7 @@ The display shows the text of the alarm or error on its message line.
 | `ALARM:10` | **Homing with two motors** (`$42=2/3`): the second switch did not close within 5 % of the travel. | The gantry is racked, or a switch is faulty. Check it before homing again. |
 | `ALARM:14` | **Spindle not at speed** within `$52` ms, or "at speed" was lost while cutting (`$53=2`). | Check the VFD and its relay on `$77` — over RS485 (`$33`), its output frequency against `$37` and its limits (`01-00`). |
 | `ALARM:17` | **Servo alarm**: a drive's alarm input (`$68`–`$71`) is active. | Find the cause on the drive. The reset sends a `$55` ms pulse on the servo reset output. |
-| `ALARM:18` | **Central STOP** (D49). | Release the STOP, reset, then `$X` or `$H`. A reset while STOP is still active keeps the alarm. |
+| `ALARM:18` | **Central STOP** (D49, or STOP1 on D23 with `$57=2`). | Release the STOP, reset, then `$X` or `$H`. A reset while STOP is still active keeps the alarm. |
 | `ALARM:19` | **VFD fault**: the fault relay (`$78`), or the drive's error code over RS485 (`$33`, `$VFD` shows `err=`). FWD/REV were dropped at once. | Remove the cause. `$X` pulses the VFD reset output and, over RS485, sends the drive's fault reset. While the fault lasts, `$X` gives `error:43`. |
 | `ALARM:20` | **Homing hit the far switch**, the one at the wrong end. | Fix `$23`, or the wires of the two switches are swapped. |
 | `ALARM:21` | **USB program stopped on a G-code error.** | `$F` or the FILE page shows the line and the error. Fix the file. |

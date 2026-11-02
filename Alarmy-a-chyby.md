@@ -27,7 +27,7 @@ Displej ukazuje text alarmu alebo chyby v riadku správ.
 | `ALARM:10` | **Homing s dvoma motormi** (`$42=2/3`): druhý spínač nezopol do 5 % dráhy. | Portál je skrivený alebo je spínač chybný. Skontroluj ho pred ďalším homingom. |
 | `ALARM:14` | **Vreteno nedosiahlo otáčky** do `$52` ms, alebo „otáčky dosiahnuté“ odpadli počas rezania (`$53=2`). | Skontroluj menič a jeho relé na `$77` — cez RS485 (`$33`) jeho výstupnú frekvenciu voči `$37` a jeho limity (`01-00`). |
 | `ALARM:17` | **Alarm serva**: vstup alarmu drivera (`$68`–`$71`) je aktívny. | Nájdi príčinu na driveri. Reset pošle impulz `$55` ms na výstup resetu serv. |
-| `ALARM:18` | **Centrálne STOP** (D49). | Uvoľni STOP, daj reset, potom `$X` alebo `$H`. Reset s ešte aktívnym STOP alarm ponechá. |
+| `ALARM:18` | **Centrálne STOP** (D49, alebo STOP1 na D23 pri `$57=2`). | Uvoľni STOP, daj reset, potom `$X` alebo `$H`. Reset s ešte aktívnym STOP alarm ponechá. |
 | `ALARM:19` | **Porucha meniča**: relé poruchy (`$78`) alebo kód poruchy meniča cez RS485 (`$33`, `$VFD` ukáže `err=`). FWD/REV hneď vypnuté. | Odstráň príčinu. `$X` dá impulz na výstup resetu meniča a cez RS485 pošle meniču reset poruchy. Kým porucha trvá, `$X` vráti `error:43`. |
 | `ALARM:20` | **Homing narazil na vzdialený spínač**, na nesprávnom konci. | Oprav `$23`, alebo sú vodiče dvoch spínačov prehodené. |
 | `ALARM:21` | **Program z USB kľúča zastavený chybou G-kódu.** | `$F` alebo stránka FILE ukáže riadok a chybu. Oprav súbor. |

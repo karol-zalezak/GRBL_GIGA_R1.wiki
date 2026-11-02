@@ -66,7 +66,7 @@ has its own bit in `$79` instead.
 | `$54` | fixed wait after `M3`/`M4` without the relay, ms; also before such a resume | 0 |
 | `$55` | servo / VFD reset pulse, ms | 500 |
 | `$56` | direction change → next step, µs (up to 1000) | 0 |
-| `$57` | central STOP input (D49) in use | 0 |
+| `$57` | central STOP: 0 off, 1 STOP (D49), 2 STOP + STOP1 (D23) | 0 |
 | `$58` | `M6`: 0 error (upstream), 1 pause for a manual tool change | 1 |
 | `$59` | Z brake: 0 the drive works it, 1 the BRAKE output | 1 |
 | `$60`–`$67` | input channel of limit X−, X+, Y−, Y+, Z−, Z+, A−, A+ | 1–8 |
@@ -75,7 +75,7 @@ has its own bit in `$79` instead.
 | `$73`–`$76` | input channel of the reset, feed hold, cycle start and door buttons | 13, 14, 15, 10 |
 | `$77` | input channel of the spindle at-speed relay | 11 |
 | `$78` | input channel of the spindle fault relay | 12 |
-| `$79` | NC inputs: bit n−1 = IN*n*, bit 20 = STOP, bit 21 = DRV PWR | 0 |
+| `$79` | NC inputs: bit n−1 = IN*n*, bit 20 = STOP, bit 21 = DRV PWR, bit 22 = STOP1 | 0 |
 | `$80`, `$81` | output channel of spindle FWD, REV | 1, 2 |
 | `$82`, `$83` | output channel of flood, mist | 3, 4 |
 | `$84`–`$89` | output channel of AUX0–AUX5 | 5, 6, 7, 8, 12, 14 |

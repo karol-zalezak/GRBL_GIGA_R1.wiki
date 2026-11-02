@@ -5,7 +5,7 @@
 > valves, independently of any software. The firmware only follows it, as
 > fast as it can, so that it does not fight the relay.
 
-## Central STOP (D49, `$57`)
+## Central STOP (D49, D23, `$57`)
 
 The safety relay's signal contact goes to D49, on an interrupt of its own
 with the highest priority. When STOP trips:
@@ -27,6 +27,24 @@ To continue:
 
 `$X` and `$H` are refused (`error:40`) until the reset. `$79` bit 20 chooses
 whether the contact is NC or NO. The input is off until `$57=1`.
+
+### Second contact: STOP1 (D23, `$57=2`)
+
+A safety relay with two signal contacts can bring the second one in on
+D23, through an optocoupler of its own like STOP. `$79` bit 22 chooses NC or
+NO for it.
+
+* Either contact trips, with the same routine. STOP1 has no interrupt of
+  its own; the input scan finds it within 100 µs. D49 stays the fast path.
+* A reset ends the alarm only when **both** have been released for 100 ms.
+* The two contacts open and close together. When they differ for **200 ms**
+  (a broken wire, a stuck contact, a dead optocoupler), Grbl prints
+  `[MSG:STOP channels disagree]`, counts it in `$I` and the E-STOP banner
+  says so. A contact that no longer opens shows up at the next STOP.
+
+This is a diagnosis only; the safety function is the relay's. On shield v4
+STOP1 shares the 6-pole STOP / DRV PWR terminal: STOP+, STOP−, STOP1+,
+STOP1−, DRV+, DRV−.
 
 ## Driver power (D53, `$94`, `$95`)
 

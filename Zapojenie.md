@@ -28,7 +28,7 @@ IN17–IN20; aktualizácia firmvéru ponechá priradenie, ktoré doska už má,
 
 | Pin | Funkcia | | Pin | Funkcia |
 |---|---|---|---|---|
-| D23 | rezerva | | D22 | **IN1** (koncák X−) |
+| D23 | **STOP1** — druhý kontakt bezpečnostného relé (`$57=2`) | | D22 | **IN1** (koncák X−) |
 | D25 | **krok X** | | D24 | **IN2** (koncák X+) |
 | D27 | **smer X** | | D26 | **IN3** (koncák Y−) |
 | D29 | **krok Y** | | D28 | **IN4** (koncák Y+) |

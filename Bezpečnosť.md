@@ -5,7 +5,7 @@
 > nezávisle od akéhokoľvek softvéru. Firmvér ho len čo najrýchlejšie
 > nasleduje, aby proti relé nepracoval.
 
-## Centrálne STOP (D49, `$57`)
+## Centrálne STOP (D49, D23, `$57`)
 
 Signálny kontakt bezpečnostného relé ide na D49, na vlastné prerušenie
 s najvyššou prioritou. Keď STOP vypne:
@@ -27,6 +27,23 @@ Ako pokračovať:
 
 `$X` a `$H` sa až do resetu odmietajú (`error:40`). Bit 20 v `$79` určuje, či
 je kontakt NC alebo NO. Vstup je vypnutý, kým nie je `$57=1`.
+
+### Druhý kontakt: STOP1 (D23, `$57=2`)
+
+Bezpečnostné relé s dvoma signálnymi kontaktmi môže druhý priviesť na D23,
+cez vlastný optočlen ako pri STOP. Bit 22 v `$79` preň určuje NC alebo NO.
+
+* Vypne ktorýkoľvek kontakt, tou istou rutinou. STOP1 nemá vlastné
+  prerušenie; skenovanie vstupov ho nájde do 100 µs. Rýchla cesta ostáva D49.
+* Reset ukončí alarm, až keď sú uvoľnené **oba** aspoň 100 ms.
+* Oba kontakty sa rozopínajú a zopínajú naraz. Keď sa líšia dlhšie ako
+  **200 ms** (prerušený vodič, zlepený kontakt, chybný optočlen), Grbl vypíše
+  `[MSG:STOP channels disagree]`, započíta to v `$I` a pruh E-STOP to hlási.
+  Kontakt, ktorý už nerozopína, sa prezradí pri najbližšom STOP.
+
+Je to len diagnostika, bezpečnostnú funkciu robí relé. Na shielde v4 má STOP1
+spoločnú 6-pólovú svorku STOP / DRV PWR: STOP+, STOP−, STOP1+, STOP1−, DRV+,
+DRV−.
 
 ## Napájanie driverov (D53, `$94`, `$95`)
 

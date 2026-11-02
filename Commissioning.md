@@ -78,13 +78,16 @@ If an axis moves the wrong way, set its bit in **`$3`**. For example,
    * All eight limit switches NC on IN1–IN8: `$79=255`.
    * Add STOP NC: + 1048576 (bit 20).
    * Add the driver power input inverted: + 2097152 (bit 21).
+   * Add STOP1 NC: + 4194304 (bit 22).
 
 ## 6. Central STOP and driver power
 
 * **STOP (D49):** wire the signal contact of the safety relay. Then set
   `$57=1` and press the emergency stop. Grbl must answer `ALARM:18` and the
   display must show the red E-STOP banner. Release the stop, reset (Ctrl-X
-  or RESET), then `$X`. Details are on the [Safety](Safety) page.
+  or RESET), then `$X`. With the relay's second contact on D23 (STOP1), set
+  `$57=2` and check that each contact alone trips too. Details are on the
+  [Safety](Safety) page.
 * **Driver power (D53):** wire the drive supply sensing. Then set `$94=1`,
   and set `$95` to the boot time of your drives (default 1000 ms). Switch the
   drive supply off: Grbl must answer `ALARM:22`.

@@ -66,7 +66,7 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$54` | pevné čakanie po `M3`/`M4` bez relé, ms; aj pred takýmto pokračovaním | 0 |
 | `$55` | impulz resetu serv / meniča, ms | 500 |
 | `$56` | zmena smeru → ďalší krok, µs (do 1000) | 0 |
-| `$57` | vstup centrálneho STOP (D49) sa používa | 0 |
+| `$57` | centrálne STOP: 0 vyp., 1 STOP (D49), 2 STOP + STOP1 (D23) | 0 |
 | `$58` | `M6`: 0 chyba (ako pôvodné Grbl), 1 pauza na ručnú výmenu nástroja | 1 |
 | `$59` | brzda Z: 0 ju riadi driver, 1 výstup BRAKE | 1 |
 | `$60`–`$67` | vstupný kanál koncákov X−, X+, Y−, Y+, Z−, Z+, A−, A+ | 1–8 |
@@ -75,7 +75,7 @@ vstup má namiesto toho vlastný bit v `$79`.
 | `$73`–`$76` | vstupný kanál tlačidiel reset, feed hold, cycle start a dverí | 13, 14, 15, 10 |
 | `$77` | vstupný kanál relé „otáčky dosiahnuté“ | 11 |
 | `$78` | vstupný kanál relé poruchy vretena | 12 |
-| `$79` | NC vstupy: bit n−1 = IN*n*, bit 20 = STOP, bit 21 = DRV PWR | 0 |
+| `$79` | NC vstupy: bit n−1 = IN*n*, bit 20 = STOP, bit 21 = DRV PWR, bit 22 = STOP1 | 0 |
 | `$80`, `$81` | výstupný kanál vretena FWD, REV | 1, 2 |
 | `$82`, `$83` | výstupný kanál chladenia flood, mist | 3, 4 |
 | `$84`–`$89` | výstupný kanál AUX0–AUX5 | 5, 6, 7, 8, 12, 14 |

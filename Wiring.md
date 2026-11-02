@@ -27,7 +27,7 @@ has, `$RST=$` applies the defaults.
 
 | Pin | Function | | Pin | Function |
 |---|---|---|---|---|
-| D23 | spare | | D22 | **IN1** (X− limit) |
+| D23 | **STOP1** — second contact of the safety relay (`$57=2`) | | D22 | **IN1** (X− limit) |
 | D25 | **X step** | | D24 | **IN2** (X+ limit) |
 | D27 | **X dir** | | D26 | **IN3** (Y− limit) |
 | D29 | **Y step** | | D28 | **IN4** (Y+ limit) |
